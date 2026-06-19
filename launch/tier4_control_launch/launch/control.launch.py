@@ -24,6 +24,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.actions import LoadComposableNodes
+from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 from launch_ros.descriptions import ComposableNode
 from launch_ros.substitutions import FindPackageShare
@@ -247,6 +248,13 @@ def launch_setup(context, *args, **kwargs):
             ),
         ],
     )
+    
+    # OBDII new node
+    obdii_status_publisher_node= Node(package="diagnostics_status_publisher",
+        executable="diagnostics_status_publisher_node",
+        name="diagnostics_status_publisher",
+        namespace="/control",
+        output="screen",)
 
     # external cmd converter
     external_cmd_converter_loader = IncludeLaunchDescription(
@@ -310,6 +318,7 @@ def launch_setup(context, *args, **kwargs):
             external_cmd_converter_loader,
             obstacle_collision_checker_loader,
             autonomous_emergency_braking_loader,
+            diagnostics_status_publisher_node,
         ]
     )
 
